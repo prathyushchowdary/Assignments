@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- FlightService Bean with flight data injected -->
+    <bean id="flightservice" class="com.model.FlightService">
+        <property name="flight">
+            <map>
+                <entry key="FL123">
+                    <list>
+                        <value>USER456</value>
+                        <value>USER457</value>
+                        <value>USER458</value>
+                    </list>
+                </entry>
+                <entry key="FL999">
+                    <list>
+                        <value>USER900</value>
+                        <value>USER901</value>
+                    </list>
+                </entry>
+            </map>
+        </property>
+    </bean>
+
+    <!-- TicketService Bean with dependency injection -->
+    <bean id="ticketservice" class="com.model.TicketService">
+        <property name="flightservice" ref="flightservice" />
+    </bean>
+</beans>

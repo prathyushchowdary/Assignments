@@ -1,0 +1,31 @@
+
+package com.example.demo.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.model.Customer;
+
+
+
+@Repository
+public interface CustomerRepository  extends JpaRepository<Customer, Long>{
+	
+	
+	Customer findByEmail(String email);
+	//Syntax - findByPropertyName(String name)
+	//select c1_0.id,c1_0.email,c1_0.name,c1_0.password from customer c1_0 where c1_0.name=?
+	Customer findByName(String nameStr);
+	//select c1_0.id,c1_0.email,c1_0.name,c1_0.password from customer c1_0 where c1_0.name=? and c1_0.email=?
+	Customer findByNameAndEmail(String nameStr, String emailStr);
+	//select c1_0.id,c1_0.email,c1_0.name,c1_0.password from customer c1_0 where c1_0.name like ? escape '\\'
+	//Syntax - findByPropertyNameStartsWith(String prefix)
+	List<Customer> findByNameStartingWith(String prefix);
+	//Syntax - countByPropertyNameStartsWith(String prefix)
+	//select count(c1_0.id) from customer c1_0 where c1_0.name like ? escape '\\'
+	long countByNameStartingWith(String prefix);
+	
+}

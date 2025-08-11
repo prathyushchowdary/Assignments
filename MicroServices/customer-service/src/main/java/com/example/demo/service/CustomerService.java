@@ -1,0 +1,78 @@
+
+
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+
+import com.example.demo.model.Customer;
+import com.example.demo.repository.CustomerRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class CustomerService {
+	
+	@Autowired
+	CustomerRepository customerRepository;
+
+	public Customer saveCustomer(Customer customer) {
+		// TODO Auto-generated method stub
+		Customer c = customerRepository.save(customer);
+		return c;
+		
+	}
+
+	public List<Customer> getAllCustomers() {
+		// TODO Auto-generated method stub
+		return customerRepository.findAll();
+	}
+
+	public Customer getCustomerById(Long id){
+		// TODO Auto-generated method stub
+		Optional<Customer> cust = customerRepository.findById(id);
+		if(cust.isPresent())
+			return customerRepository.findById(id).get();
+		else
+		    return null;
+	}
+
+	public void deleteCustomer(Long id) {
+		// TODO Auto-generated method stub
+		
+		customerRepository.deleteById(id);
+		
+	}
+
+	public Customer getCustomerByName(String name) {
+		// TODO Auto-generated method stub
+		
+		return customerRepository.findByName(name);
+	}
+
+	public Customer getCustomerByNameAndEmail(String name, String email) {
+		// TODO Auto-generated method stub
+		return customerRepository.findByNameAndEmail(name, email);
+	}
+
+	public List<Customer> getCustomerByNameStartsWith(String prefix) {
+		// TODO Auto-generated method stub
+		return customerRepository.findByNameStartingWith(prefix);
+	}
+
+	public long countCustomerByNameStartsWith(String prefix) {
+		// TODO Auto-generated method stub
+		return customerRepository.countByNameStartingWith(prefix);
+	}
+
+
+	public Customer getCustomerByEmail(String email) {
+		// TODO Auto-generated method stub
+		return customerRepository.findByEmail(email);
+	}
+	
+	
+
+}

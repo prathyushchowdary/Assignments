@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- DoctorRepository with availability dates as Strings -->
+    <bean id="doctorRepository" class="com.model.DoctorRepository">
+        <property name="doctorAvailabilityStrings">
+            <map>
+                <entry key="Doc101">
+                    <list>
+                        <value>2025-07-30</value>
+                        <value>2025-07-31</value>
+                    </list>
+                </entry>
+                <entry key="Doc201">
+                    <list>
+                        <value>2025-08-01</value>
+                        <value>2025-08-02</value>
+                    </list>
+                </entry>
+            </map>
+        </property>
+    </bean>
+
+    <!-- AppointmentService bean with dependency injection -->
+    <bean id="appointmentService" class="com.model.AppointmentService">
+        <property name="doctorRepository" ref="doctorRepository" />
+    </bean>
+
+    <!-- Booking input values -->
+    <bean id="doctorId1" class="java.lang.String">
+        <constructor-arg value="Doc101" />
+    </bean>
+    <bean id="date1" class="java.lang.String">
+        <constructor-arg value="2025-07-30" />
+    </bean>
+
+    <bean id="doctorId2" class="java.lang.String">
+        <constructor-arg value="DOC101" />
+    </bean>
+    <bean id="date2" class="java.lang.String">
+        <constructor-arg value="2025-04-15" />
+    </bean>
+
+</beans>
